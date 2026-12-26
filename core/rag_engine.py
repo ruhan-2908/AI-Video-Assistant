@@ -2,7 +2,7 @@ import os
 from langchain_mistralai import ChatMistralAI
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
-from langchain_core.runnables import RunnablePassThrough, RunnableLambda
+from langchain_core.runnables import RunnablePassthrough, RunnableLambda
 from core.vector_store import build_vector_store, load_vector_store, get_retriever
 
 def get_llm():
@@ -46,7 +46,7 @@ def build_rag_chain(transcript: str):
     rag_chain = (
 
         {"context": retriever | RunnableLambda(format_docs),
-         "question": RunnablePassThrough()}
+         "question": RunnablePassthrough()}
          | prompt | llm | StrOutputParser()
     )
 
@@ -78,7 +78,7 @@ def load_rag_chain():
     rag_chain = (
     
             {"context": retriever | RunnableLambda(format_docs),
-             "question": RunnablePassThrough()}
+             "question": RunnablePassthrough()}
              | prompt | llm | StrOutputParser()
         )
 

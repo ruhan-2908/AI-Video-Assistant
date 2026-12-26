@@ -2,7 +2,7 @@ from langchain_mistralai import ChatMistralAI
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-from langchain_core.runnables import RunnablePassThrough, RunnableLambda
+from langchain_core.runnables import RunnablePassthrough, RunnableLambda
 import os
 
 
@@ -49,7 +49,7 @@ def summarize(transcript: str) -> str:
         )
 
     combined_chain = (
-        RunnablePassThrough() | RunnableLambda(lambda x:{"text": x}) | combined_prompt | llm | StrOutputParser 
+        RunnablePassthrough() | RunnableLambda(lambda x:{"text": x}) | combined_prompt | llm | StrOutputParser 
     )
 
     return combined_chain.invoke(combined)
@@ -61,7 +61,7 @@ def generate_title(transcript: str) -> str:
 
 
     title_chain = (
-        RunnablePassThrough() | RunnableLambda(lambda x: {"text" :x}) | 
+        RunnablePassthrough() | RunnableLambda(lambda x: {"text" :x}) | 
         ChatPromptTemplate.from_messages([
             (
                 "system", 
