@@ -1,4 +1,4 @@
-# 🎬 AI Video Assistant
+# AI Video Assistant
 
 Turn a YouTube video or meeting recording into a summary, action items and a chat you can question.
 

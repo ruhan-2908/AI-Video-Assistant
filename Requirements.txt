@@ -28,3 +28,6 @@ fpdf2>=2.8.0
 
 # --- Utilities ---
 python-dotenv>=1.0.0
+requests>=2.31
+audioop-lts; python_version >= "3.13"  # needed by pydub
+langchain-ollama>=0.2.0  # only used when LLM_PROVIDER=ollama

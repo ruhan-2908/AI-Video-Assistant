@@ -27,6 +27,12 @@ def build_vector_store(transcript: str) -> Chroma:
         for i, chunk in enumerate(chunks)
     ]
     embeddings = get_embeddings()
+    # Remove the previous meeting, otherwise chat answers mix old and new transcripts.
+    Chroma(
+        collection_name = COLLECTION_NAME,
+        embedding_function = embeddings,
+        persist_directory = CHROMA_DIR
+    ).delete_collection()
     vector_store = Chroma.from_documents(
         documents = docs,
         embedding = embeddings,

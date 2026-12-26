@@ -1,4 +1,4 @@
-from langchain_mistralai import ChatMistralAI
+from core.llm import get_llm
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from langchain_text_splitters import RecursiveCharacterTextSplitter
@@ -6,8 +6,6 @@ from langchain_core.runnables import RunnablePassthrough, RunnableLambda
 import os
 
 
-def get_llm():
-    return ChatMistralAI(model = "mistral-small-latest", mistral_api_key = os.getenv("MISTRAL_API_KEY"), temperature=0.3)   
 
 
 def split_transcript(transcript: str) -> list:
@@ -19,8 +17,11 @@ def split_transcript(transcript: str) -> list:
     return splitter.split_text(transcript)
 
 
-def summarize(transcript: str) -> str:  
-    llm = get_llm()
+def summarize(transcript: str) -> str:
+    if not transcript.strip():
+        raise RuntimeError("The transcript is empty. Check that the recording has speech.")
+
+    llm = get_llm(0.3)
 
     map_prompt = ChatPromptTemplate.from_messages(
         [
@@ -49,14 +50,14 @@ def summarize(transcript: str) -> str:
         )
 
     combined_chain = (
-        RunnablePassthrough() | RunnableLambda(lambda x:{"text": x}) | combined_prompt | llm | StrOutputParser 
+        RunnablePassthrough() | RunnableLambda(lambda x:{"text": x}) | combined_prompt | llm | StrOutputParser()
     )
 
     return combined_chain.invoke(combined)
 
 
 def generate_title(transcript: str) -> str:
-    llm = get_llm()
+    llm = get_llm(0.3)
 
 
 
